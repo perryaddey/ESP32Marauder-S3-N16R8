@@ -85,13 +85,21 @@ uint8_t Display::updateTouch(uint16_t *x, uint16_t *y, uint16_t threshold) {
       #elif !defined(HAS_CYD_TOUCH)
         return this->tft.getTouch(x, y, threshold);
       #else
-        if (this->touchscreen.tirqTouched() && this->touchscreen.touched()) {
+        if (this->touchscreen.touched()) {
           TS_Point p = this->touchscreen.getPoint();
 
           //*x = map(p.x, 200, 3700, 1, TFT_WIDTH);
           //*y = map(p.y, 240, 3800, 1, TFT_HEIGHT);
 
           uint8_t rot = this->tft.getRotation();
+
+          #ifdef ESP32_S3_N16R8
+            *x = map(p.y, 280, 3730, 0, TFT_WIDTH - 1);
+            *y = map(p.x, 3800, 400, 0, TFT_HEIGHT - 1);
+            *x = constrain(*x, 0, TFT_WIDTH - 1);
+            *y = constrain(*y, 0, TFT_HEIGHT - 1);
+            return 1;
+          #endif
 
           //#ifdef HAS_CYD_PORTRAIT
           //  rot = 0;
@@ -204,9 +212,18 @@ void Display::RunSetup() {
   #endif
 
   #ifdef HAS_CYD_TOUCH
-    this->touchscreenSPI.begin(XPT2046_CLK, XPT2046_MISO, XPT2046_MOSI, XPT2046_CS);
-    this->touchscreen.begin(touchscreenSPI);
-    this->touchscreen.setRotation(0);
+    SPI.begin(XPT2046_CLK, XPT2046_MISO, XPT2046_MOSI, XPT2046_CS);
+    #ifdef ESP32_S3_N16R8
+      this->touchscreen.begin();
+      SPI.begin(XPT2046_CLK, XPT2046_MISO, XPT2046_MOSI, XPT2046_CS);
+    #else
+      this->touchscreen.begin();
+    #endif
+    #ifdef ESP32_S3_N16R8
+      this->touchscreen.setRotation(1);
+    #else
+      this->touchscreen.setRotation(0);
+    #endif
   #endif
 
   #ifdef HAS_CAP_TOUCH

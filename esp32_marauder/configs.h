@@ -38,6 +38,8 @@
   //#define MARAUDER_MINI_V3
   //#define MARAUDER_M5_NANO_C6
   //#define DUAL_MINI_C5
+  #define ESP32_S3_N16R8
+  //#define MARAUDER_V6
   //// END BOARD TARGETS
 
   #define JSON_SETTING_SIZE 2048
@@ -77,6 +79,8 @@
     #define HARDWARE_NAME "Adafruit Feather ESP32-S2 Reverse TFT"
   #elif defined(MARAUDER_V4)
     #define HARDWARE_NAME "Marauder v4"
+  #elif defined(ESP32_S3_N16R8)
+    #define HARDWARE_NAME "ESP32-S3 N16R8"
   #elif defined(MARAUDER_V6)
     #define HARDWARE_NAME "Marauder v6"
   #elif defined(MARAUDER_V6_1)
@@ -113,6 +117,8 @@
     #define HARDWARE_NAME "Marauder Mini v3"
   #elif defined(DUAL_MINI_C5)
     #define HARDWARE_NAME "Dual Mini C5"
+  #elif defined(ESP32_S3_N16R8)
+    #define HARDWARE_NAME "ESP32-S3 N16R8"
   #elif defined(MARAUDER_M5_NANO_C6)
     #define HARDWARE_NAME "M5 Nano C6"
   #else
@@ -291,6 +297,32 @@
     #define HAS_IDF_3
     #define HAS_C5_SD
     #define HAS_DIRECT_UPLOAD
+  #endif
+
+  #ifdef ESP32_S3_N16R8
+    #define HAS_SCREEN
+    #define HAS_FULL_SCREEN
+    #define HAS_ILI9341
+    #define HAS_IDF_3
+    #define HAS_TOUCH
+    #define HAS_CYD_TOUCH
+    #define TFT_MISO 13
+    #define TFT_MOSI 11
+    #define TFT_SCLK 12
+    #define TFT_CS 10
+    #define TFT_DC 14
+    #define TFT_RST 21
+    #define TFT_BL 4
+    #define TOUCH_CS 9
+    #undef HAS_BATTERY
+    #undef HAS_IP5306
+    #undef HAS_TEMP_SENSOR
+    #undef HAS_C5_SD
+    #undef HAS_SD
+    #undef USE_SD
+    #undef HAS_NIMBLE_2
+    #undef HAS_BT
+    #undef HAS_BT_REMOTE
   #endif
 
   #ifdef MARAUDER_CYD_MICRO
@@ -1222,7 +1254,7 @@
       #define KIT_LED_BUILTIN 13
     #endif
 
-    #if defined(MARAUDER_V6) || defined(MARAUDER_V6_1)
+    #if defined(MARAUDER_V6) || defined(MARAUDER_V6_1) || defined(ESP32_S3_N16R8)
       #define CHAN_PER_PAGE 7
 
       #define SCREEN_CHAR_WIDTH 40
@@ -2162,6 +2194,15 @@
   #endif
   //// END DISPLAY DEFINITIONS
 
+  #ifdef ESP32_S3_N16R8
+    #undef TFT_WIDTH
+    #define TFT_WIDTH 240
+    #undef TFT_HEIGHT
+    #define TFT_HEIGHT 320
+    #undef SCREEN_ORIENTATION
+    #define SCREEN_ORIENTATION 0
+  #endif
+
   //// MENU DEFINITIONS
   #ifdef MARAUDER_V4
     #define BANNER_TIME 100
@@ -2182,7 +2223,7 @@
     //#define BUTTON_ARRAY_LEN 5
   #endif
 
-  #if defined(MARAUDER_V6) || defined(MARAUDER_V6_1)
+  #if defined(MARAUDER_V6) || defined(MARAUDER_V6_1) || defined(ESP32_S3_N16R8)
     #define BANNER_TIME 100
     
     #define COMMAND_PREFIX "!"
@@ -3011,6 +3052,14 @@
 
   //// STUPID CYD STUFF
   #if defined(HAS_CYD_TOUCH) || defined(HAS_C5_SD) || defined(HAS_SEPARATE_SD)
+    #ifdef ESP32_S3_N16R8
+      #define XPT2046_IRQ  255
+      #define XPT2046_MOSI 11
+      #define XPT2046_MISO 13
+      #define XPT2046_CLK  12
+      #define XPT2046_CS   9
+    #endif
+
     #ifdef MARAUDER_CYD_MICRO
       #define XPT2046_IRQ  36
       #define XPT2046_MOSI 32

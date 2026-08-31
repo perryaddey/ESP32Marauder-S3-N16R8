@@ -15,6 +15,7 @@
 #include "Assets.h"
 
 #include <TFT_eSPI.h>
+#include <Fonts/GFXFF/gfxfont.h>
 
 #ifdef HAS_CYD_TOUCH
   #include <XPT2046_Touchscreen.h>

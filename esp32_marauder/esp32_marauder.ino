@@ -98,6 +98,8 @@ CommandLine cli_obj;
 
 #if defined(HAS_SD) && !defined(HAS_C5_SD)
   SDInterface sd_obj;
+#elif defined(ESP32_S3_N16R8)
+  SDInterface sd_obj;
 #endif
 
 #ifdef HAS_FLIPPER_LED
@@ -241,15 +243,14 @@ void setup()
   #endif
 
   Serial.begin(115200);
+  delay(3000);
+  Serial.println(F("Marauder boot diagnostic"));
 
   #ifdef HAS_ACT_LED
     pinMode(ACT_LED_PIN, OUTPUT);
     delay(100);
     digitalWrite(ACT_LED_PIN, LOW);
   #endif
-
-  while(!Serial)
-    delay(10);
 
   #ifdef HAS_C5_SD
     sharedSPI.begin(SD_SCK, SD_MISO, SD_MOSI);
@@ -311,6 +312,7 @@ void setup()
   #ifdef HAS_SCREEN
     display_obj.RunSetup();
     display_obj.tft.setTextColor(TFT_WHITE, TFT_BLACK);
+    Serial.println(F("Display setup complete"));
   #endif
 
   // Init PWM brightness AFTER display init (so ledcAttach overrides TFT_eSPI's pinMode)
@@ -346,6 +348,7 @@ void setup()
   #endif
 
   settings_obj.begin();
+  Serial.println(F("Settings setup complete"));
 
   const char* type = settings_obj.getSettingType("wu");
 
@@ -366,6 +369,7 @@ void setup()
   #endif
 
   wifi_scan_obj.RunSetup();
+  Serial.println(F("WiFi setup complete"));
 
   #ifdef HAS_T_DONGLE_DISPLAY
     t_dongle_display.begin();
@@ -373,10 +377,11 @@ void setup()
 
   #ifdef HAS_SCREEN
     display_obj.tft.setTextColor(TFT_GREEN, TFT_BLACK);
-    display_obj.tft.drawCentreString("Initializing...", TFT_WIDTH/2, TFT_HEIGHT * 0.82, 1);
   #endif
 
+  Serial.println(F("Entering EvilPortal setup..."));
   evil_portal_obj.setup();
+  Serial.println(F("EvilPortal setup complete"));
 
   #ifdef HAS_BATTERY
     battery_obj.RunSetup();
@@ -387,6 +392,7 @@ void setup()
   #endif
 
   // Do some LED stuff
+  Serial.println(F("Entering LED setup..."));
   #ifdef HAS_FLIPPER_LED
     flipper_led.RunSetup();
   #elif defined(XIAO_ESP32_S3)
@@ -396,6 +402,7 @@ void setup()
   #elif defined(HAS_NEOPIXEL_LED) || defined(HAS_T_DONGLE_LED)
     led_obj.RunSetup();
   #endif
+  Serial.println(F("LED setup complete"));
 
   #ifdef HAS_GPS
     gps_obj.begin();
@@ -410,6 +417,8 @@ void setup()
       display_obj.clearScreen();
     #endif
     menu_function_obj.RunSetup();
+    Serial.println(F("Menu setup complete"));
+    display_obj.tft.drawString("Menu setup complete", 8, 300, 1);
   #endif
 
   /*char ssidBuf[64] = {0};  // or prefill with existing SSID

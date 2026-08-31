@@ -107,6 +107,10 @@ void MenuFunctions::buttonSelected(int b, int x) {
 
 void MenuFunctions::displayMenuButtons() {
   #ifdef HAS_ILI9341
+    #ifdef ESP32_S3_N16R8
+      return;
+    #endif
+
     // Draw lines to show each menu button
     for (int i = 0; i < 3; i++) {
 
@@ -533,14 +537,42 @@ void MenuFunctions::main(uint32_t currentTime)
         (wifi_scan_obj.currentScanMode != WIFI_SCAN_EAPOL) &&
         (wifi_scan_obj.currentScanMode != WIFI_ATTACK_RICK_ROLL))
     {
-      // Need this to set all keys to false
-      /*for (uint8_t b = 0; b < BUTTON_ARRAY_LEN; b++) {
-        if (pressed && display_obj.key[b].contains(t_x, t_y)) {
-          display_obj.key[b].press(true);  // tell the button it is pressed
-        } else {
-          display_obj.key[b].press(false);  // tell the button it is NOT pressed
+      bool direct_tap_handled = false;
+      if ((wifi_scan_obj.currentScanMode == WIFI_SCAN_OFF ||
+           wifi_scan_obj.currentScanMode == WIFI_CONNECTED ||
+           wifi_scan_obj.currentScanMode == OTA_UPDATE) &&
+          current_menu != nullptr && current_menu->list != nullptr) {
+        uint16_t visible_buttons = min(
+          (uint16_t)BUTTON_SCREEN_LIMIT,
+          (uint16_t)(current_menu->list->size() - menu_start_index));
+
+        for (uint16_t button_index = 0; button_index < visible_buttons; button_index++) {
+          TFT_eSPI_Button& menu_key = display_obj.key[button_index];
+          menu_key.press(pressed && menu_key.contains(t_x, t_y));
+
+          if (menu_key.justPressed()) {
+            uint16_t menu_index = menu_start_index + button_index;
+            current_menu->selected = menu_index;
+            current_menu->list->get(menu_index).callable();
+            direct_tap_handled = true;
+            break;
+          }
         }
-      }*/
+      }
+
+      if (direct_tap_handled) {
+        x = -1;
+        y = -1;
+        return;
+      }
+
+      if (wifi_scan_obj.currentScanMode == WIFI_SCAN_OFF ||
+          wifi_scan_obj.currentScanMode == WIFI_CONNECTED ||
+          wifi_scan_obj.currentScanMode == OTA_UPDATE) {
+        x = -1;
+        y = -1;
+        return;
+      }
 
       // Detect up, down, select
       uint8_t menu_button = display_obj.menuButton(&t_x, &t_y, pressed);
@@ -1057,17 +1089,17 @@ void MenuFunctions::updateStatusBar()
                                     16,
                                     STATUSBAR_COLOR,
                                     the_color);
-        display_obj.tft.setTextColor(TFT_WHITE, STATUSBAR_COLOR, true);
+        display_obj.tft.setTextColor(TFT_WHITE, STATUSBAR_COLOR);
 
         display_obj.tft.drawString(gps_obj.getNumSatsString(), 22, 0, 2);
       #elif defined(HAS_SCREEN)
-        display_obj.tft.setTextColor(the_color, STATUSBAR_COLOR, true);
+        display_obj.tft.setTextColor(the_color, STATUSBAR_COLOR);
         display_obj.tft.drawString("GPS", 0, 0, 1);
       #endif
     }
   #endif
 
-  display_obj.tft.setTextColor(TFT_WHITE, STATUSBAR_COLOR, true);
+  display_obj.tft.setTextColor(TFT_WHITE, STATUSBAR_COLOR);
 
   // WiFi Channel Stuff
   uint8_t primaryChannel;
@@ -1165,7 +1197,7 @@ void MenuFunctions::updateStatusBar()
   #endif
 
   #ifdef HAS_MINI_SCREEN
-    display_obj.tft.setTextColor(the_color, STATUSBAR_COLOR, true);
+    display_obj.tft.setTextColor(the_color, STATUSBAR_COLOR);
     display_obj.tft.drawString("SD", TFT_WIDTH - 12, 0, 1);
   #endif
 
@@ -3705,7 +3737,9 @@ void MenuFunctions::RunSetup()
   Serial.println("Changing to main menu...");
 
   // Set the current menu to the mainMenu
+  Serial.println("Before main menu draw");
   this->changeMenu(&mainMenu, true);
+  Serial.println("After main menu draw");
 
   this->initTime = millis();
 }
