@@ -306,6 +306,7 @@
     #define HAS_IDF_3
     #define HAS_TOUCH
     #define HAS_CYD_TOUCH
+    #define HAS_BUTTONS
     #define TFT_MISO 13
     #define TFT_MOSI 11
     #define TFT_SCLK 12
@@ -915,6 +916,24 @@
       //#define HAS_R
       //#define HAS_U
       //#define HAS_D
+      #define HAS_C
+
+      #define L_PULL true
+      #define C_PULL true
+      #define U_PULL true
+      #define R_PULL true
+      #define D_PULL true
+    #endif
+
+    #ifdef ESP32_S3_N16R8
+      #define L_BTN -1
+      #define C_BTN 7
+      #define U_BTN 5
+      #define R_BTN -1
+      #define D_BTN 6
+
+      #define HAS_U
+      #define HAS_D
       #define HAS_C
 
       #define L_PULL true

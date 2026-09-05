@@ -388,6 +388,9 @@ void MenuFunctions::main(uint32_t currentTime)
 
     #if (C_BTN >= 0) && !defined(MARAUDER_CARDPUTER) && !defined(MARAUDER_CARDPUTER_ADV)
       bool c_btn_press = c_btn.justPressed();
+      if (c_btn_press) {
+        Serial.printf("[BUTTON] SELECT triggered by GPIO%d (LOW)\n", c_btn.getPin());
+      }
     #elif defined(MARAUDER_CARDPUTER) || defined(MARAUDER_CARDPUTER_ADV)
       bool c_btn_press = this->isKeyPressed('(');
     #endif
@@ -553,6 +556,8 @@ void MenuFunctions::main(uint32_t currentTime)
           if (menu_key.justPressed()) {
             uint16_t menu_index = menu_start_index + button_index;
             current_menu->selected = menu_index;
+            Serial.print("Direct tap on menu item: ");
+            Serial.println(menu_index);
             current_menu->list->get(menu_index).callable();
             direct_tap_handled = true;
             break;
@@ -571,9 +576,11 @@ void MenuFunctions::main(uint32_t currentTime)
           wifi_scan_obj.currentScanMode == OTA_UPDATE) {
         x = -1;
         y = -1;
-        return;
+        #ifndef ESP32_S3_N16R8
+          return;
+        #endif
       }
-
+      else {
       // Detect up, down, select
       uint8_t menu_button = display_obj.menuButton(&t_x, &t_y, pressed);
 
@@ -712,6 +719,7 @@ void MenuFunctions::main(uint32_t currentTime)
           }
         }
         if(menu_button == SELECT_BUTTON) {
+          Serial.println("Touch select detected");
           current_menu->list->get(current_menu->selected).callable();
         }
         else {
@@ -720,6 +728,7 @@ void MenuFunctions::main(uint32_t currentTime)
             this->displayMenuButtons();
         }
       }
+      } // Non-menu touch navigation; menus continue to physical buttons.
     }
     x = -1;
     y = -1;
@@ -733,6 +742,9 @@ void MenuFunctions::main(uint32_t currentTime)
         #if (U_BTN >= 0 || defined(MARAUDER_CARDPUTER) || defined(MARAUDER_CARDPUTER_ADV))
           #if (U_BTN >= 0)
             if (u_btn.justPressed()) {
+              #ifdef ESP32_S3_N16R8
+                Serial.printf("[BUTTON] UP triggered by GPIO%d (LOW)\n", u_btn.getPin());
+              #endif
           #elif defined(MARAUDER_CARDPUTER) || defined(MARAUDER_CARDPUTER_ADV)
             if (this->isKeyPressed(';')) {
           #endif
@@ -805,6 +817,7 @@ void MenuFunctions::main(uint32_t currentTime)
       #if (D_BTN >= 0 || defined(MARAUDER_CARDPUTER) || defined(MARAUDER_CARDPUTER_ADV))
       #if (D_BTN >= 0)
       if (d_btn.justPressed()){
+        Serial.printf("[BUTTON] DOWN triggered by GPIO%d (LOW)\n", d_btn.getPin());
       #elif defined(MARAUDER_CARDPUTER) || defined(MARAUDER_CARDPUTER_ADV)
       if (this->isKeyPressed('.')){
       #endif
