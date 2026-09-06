@@ -11,6 +11,7 @@ Use this firmware only on networks and devices you own or are explicitly authori
 - XPT2046 touchscreen is configured on the shared SPI bus.
 - Marauder menus use direct taps on visible menu rows.
 - Physical Up, Down, and Select buttons are supported alongside touchscreen menu input.
+- Bluetooth Low Energy (BLE) support and the Bluetooth menu are enabled using NimBLE-Arduino 1.3.8.
 
 ## Wiring
 

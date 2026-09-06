@@ -64,6 +64,10 @@ extern "C" {
 }
 
 #ifdef HAS_BT
+  static NimBLEAddress pendingAddress("00:00:00:00:00:00", BLE_ADDR_PUBLIC);
+  static bool connectionPending = false;
+  static bool operationInProgress = false;
+
   //ESP32 Sour Apple by RapierXbox
   //Exploit by ECTO-1A
   NimBLEAdvertising *pAdvertising;

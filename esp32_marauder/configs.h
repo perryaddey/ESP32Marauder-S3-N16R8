@@ -322,7 +322,7 @@
     #undef HAS_SD
     #undef USE_SD
     #undef HAS_NIMBLE_2
-    #undef HAS_BT
+    #define HAS_BT
     #undef HAS_BT_REMOTE
   #endif
 
