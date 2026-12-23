@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "marauder")(type "KiCad")(uri "${KIPRJMOD}/marauder.kicad_sym")(options "")(descr "Marauder carrier symbols"))
+)
