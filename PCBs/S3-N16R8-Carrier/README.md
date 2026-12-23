@@ -37,7 +37,7 @@ SD, GPS and battery level are off in the firmware for this target, so the board 
 - **USB in:** the dev board runs from USB and U2 charges the cell at about 300 mA. The power switch doesn't turn the board off while USB is in.
 - **USB out:** U3 makes 3.3 V from the cell. Q1 turns U3 off when USB is present, so the two regulators don't share the load.
 - **Charge current** is 1000 / R1 (mA, with R1 in kilohms). Keep it at or below the cell's rated charge current. A 2.0k resistor gives 500 mA, the chip's limit.
-- **Use a protected cell.** There is no undervoltage cutoff on the board.
+- **Use a protected cell**, up to 8 x 30 x 35 mm for the printed case. A thicker one presses on J1. There is no undervoltage cutoff on the board.
 
 > **Check battery polarity.** JST plugs on LiPo cells aren't wired consistently, and a reversed cell will damage the board. `+` is marked beside J1.
 

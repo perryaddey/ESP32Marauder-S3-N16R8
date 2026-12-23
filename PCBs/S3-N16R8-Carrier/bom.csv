@@ -17,5 +17,5 @@ R2,1,56k 1%,any,0805,front
 R3,1,10k 1%,any,0805,front
 R4,1,47k,any,0805,front
 R5,1,1k,any,0805,front
-BT1,1,3.7 V LiPo with built-in protection,up to about 10 x 30 x 35 mm,JST PH plug,case
+BT1,1,3.7 V LiPo with built-in protection,up to 8 x 30 x 35 mm to clear J1,JST PH plug,case
 ,4,M3 x 11 mm spacers plus screws,,,display to board
