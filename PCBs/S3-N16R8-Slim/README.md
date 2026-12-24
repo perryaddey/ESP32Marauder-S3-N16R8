@@ -63,8 +63,8 @@ Buy J1 (JST S2B-PH-K-S), the battery, the spacers and the antenna cable separate
 2. Check for shorts from 3V3, VBAT and 5V to GND.
 3. Solder J1 to the back, with its opening towards the antenna end. Connect the battery and find which switch position gives 3.3 V on U1 pin A1. That position is ON. Disconnect the battery again.
 4. Solder the dev board to the back, with its parts facing away from the PCB and its USB end at the top. Trim all pin tails on the front, J1's too, to 1.5 mm or less, because the display sits 3 mm above them.
-5. Snip off the display's separate 4-pin SD header if it has one. Put polyimide tape over the metal SD slot on its back. Fit the display on 3 mm nylon spacers with M2.5 nylon screws and nuts. Don't use metal here: the hole nearest the dev board's `IO21` pin is only 3.7 mm from the pin row. Keep spacers to 5 mm wide and nuts under 2.5 mm tall, because that nut sits under the dev board. Then solder the display's 14-pin header and trim the tails on the back.
-6. Cover those tails with the insulating sheet before fitting the battery. A bare tail can puncture the cell.
+5. Snip off the display's separate 4-pin SD header if it has one. Put polyimide tape over the metal SD slot on its back. Fit the display on the four printed 3 mm spacers with M2.5 x 12 nylon screws, heads on the screen side, and nylon nuts. Don't use metal here: the hole nearest the dev board's `IO21` pin is only 3.7 mm from the pin row. Keep spacers to 5 mm wide and nuts under 2.5 mm tall, because that nut sits under the dev board. Turn a flat side of it towards the dev board's pins. Then solder the display's 14-pin header and trim its tails on the back to 1.5 mm or less.
+6. Cover those tails with insulating tape before fitting the battery, because they sit right over it. A bare tail can puncture the cell.
 7. Plug USB into J3. The CHG LED should light, and 3V3 should stay at 3.3 V with the switch on.
 8. Unplug USB with the switch on. If the ESP32 resets, the handover dip is too deep: add capacitance across C4.
 
