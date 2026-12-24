@@ -1,14 +1,14 @@
-# ESP32-S3 N16R8 slim board
+# Parauder S3 slim board
 
-A 56 x 118 mm, two-layer KiCad board for the `ESP32_S3_N16R8` firmware target. The dev board is soldered onto the back, the 3.2" touchscreen onto the front, and one USB-C port on the bottom edge charges the LiPo and flashes the firmware. In the printed case the whole stack is planned at 21.2 mm.
+A 56 x 118 mm, two-layer KiCad board for the ESP32 Marauder firmware's `ESP32_S3_N16R8` target. The dev board is soldered onto the back, the 3.2" touchscreen onto the front, and one USB-C port on the bottom edge charges the LiPo and flashes the firmware. In the printed case the whole stack is planned at 21.2 mm.
 
-**Status: rev 2.4, not yet built or tested.** ERC and DRC report no errors. The dev board and screen positions come from photos of the real parts, matched to the screen maker's size drawing.
+**Status: rev 2.5, not yet built or tested.** ERC and DRC report no errors. The dev board and screen positions come from photos of the real parts, matched to the screen maker's size drawing.
 
 | Front | Back |
 | --- | --- |
 | ![Front](front.png) | ![Back](back.png) |
 
-Open `marauder-s3-slim.kicad_pro` in KiCad 7 or later. `schematic.pdf`, `bom.csv` and `fabrication/` hold the exports.
+Open `parauder-s3-slim.kicad_pro` in KiCad 7 or later. `schematic.pdf`, `bom.csv` and `fabrication/` hold the exports.
 
 ## Connections
 
@@ -49,7 +49,7 @@ SD, GPS and battery level are off in the firmware for this target, so the board 
 
 All the surface-mount parts are on the front, so one-sided assembly is enough. For JLCPCB:
 
-1. Upload `fabrication/marauder-s3-slim-rev2.4-gerbers.zip`. Keep two layers and 1.6 mm thickness.
+1. Upload `fabrication/parauder-s3-slim-rev2.5-gerbers.zip`. Keep two layers and 1.6 mm thickness.
 2. Turn on PCB assembly, choose **Economic** and the **top** side.
 3. Upload `fabrication/jlcpcb-bom.csv` and `fabrication/jlcpcb-cpl.csv`.
 4. Check that every part is in stock. The part numbers were looked up online, but stock changes.

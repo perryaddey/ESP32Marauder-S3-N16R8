@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "marauder")(type "KiCad")(uri "${KIPRJMOD}/marauder.pretty")(options "")(descr "Marauder carrier footprints"))
+  (lib (name "parauder")(type "KiCad")(uri "${KIPRJMOD}/parauder.pretty")(options "")(descr "Parauder carrier footprints"))
 )
