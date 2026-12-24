@@ -43,7 +43,7 @@ SD, GPS and battery level are off in the firmware for this target, so the board 
 - **Charge current** is 1000 / R1 (mA, with R1 in kilohms). Keep it at or below the cell's rated charge current. A 2.0k resistor gives 500 mA, the chip's limit.
 - **Use a protected cell.** There is no undervoltage cutoff on the board.
 
-> **Check battery polarity.** Small LiPo plugs aren't wired consistently, and a reversed cell will damage the board. `+` is marked beside J1.
+> **Check battery polarity.** Small LiPo plugs aren't wired consistently, and a reversed cell will damage the board. `+` is marked beside J1. J1 pin 1 is `+`, which matches the wiring reported for Adafruit packs such as product 1578. Check with a meter anyway before the first connection.
 
 ## Ordering
 
