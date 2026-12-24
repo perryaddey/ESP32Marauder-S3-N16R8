@@ -20,3 +20,5 @@ R5,1,1k,any,0805,front
 BT1,1,3.7 V LiPo with built-in protection,503450 size (5 x 34 x 50 mm),1.25 mm PicoBlade style plug,back
 ,3,M3 x 3 mm spacers plus screws,,,display to board
 ,1,Insulating sheet 0.2 mm (polyimide or similar),50 x 34 mm,,between board and battery
+,1,IPEX to SMA bulkhead cable,bulkhead jack with 12 mm or more of thread,,case top edge
+,4,M2.5 x 16 mm countersunk screws,,,case
