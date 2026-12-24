@@ -1,5 +1,5 @@
 Ref,Val,Package,PosX,PosY,Rot,Side
-"J1","LiPo 3.7V, pin 1 = +","JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",115.000000,-120.500000,0.000000,bottom
+"J1","LiPo 3.7V, pin 1 = +","JST_PH_2pin_SM4_or_K",116.000000,-116.500000,0.000000,bottom
 "U1","ESP32-S3-DevKitC-1 N16R8","ESP32-S3-DevKitC-1_25.4mm",136.100000,-78.020000,0.000000,bottom
 "C1","4.7uF","C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",109.500000,-119.500000,0.000000,top
 "C2","4.7uF","C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",109.500000,-131.800000,0.000000,top

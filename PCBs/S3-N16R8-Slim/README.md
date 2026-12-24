@@ -2,7 +2,7 @@
 
 A 56 x 118 mm, two-layer KiCad board for the `ESP32_S3_N16R8` firmware target. The dev board is soldered onto the back, the 3.2" touchscreen onto the front, and one USB-C port on the bottom edge charges the LiPo and flashes the firmware. In the printed case the whole stack is planned at 21.2 mm.
 
-**Status: rev 2.3, not yet built or tested.** ERC and DRC report no errors. The dev board and screen positions come from photos of the real parts, matched to the screen maker's size drawing.
+**Status: rev 2.4, not yet built or tested.** ERC and DRC report no errors. The dev board and screen positions come from photos of the real parts, matched to the screen maker's size drawing.
 
 | Front | Back |
 | --- | --- |
@@ -49,20 +49,20 @@ SD, GPS and battery level are off in the firmware for this target, so the board 
 
 All the surface-mount parts are on the front, so one-sided assembly is enough. For JLCPCB:
 
-1. Upload `fabrication/marauder-s3-slim-rev2.3-gerbers.zip`. Keep two layers and 1.6 mm thickness.
+1. Upload `fabrication/marauder-s3-slim-rev2.4-gerbers.zip`. Keep two layers and 1.6 mm thickness.
 2. Turn on PCB assembly, choose **Economic** and the **top** side.
 3. Upload `fabrication/jlcpcb-bom.csv` and `fabrication/jlcpcb-cpl.csv`.
 4. Check that every part is in stock. The part numbers were looked up online, but stock changes.
 5. In the placement preview, compare the parts with `front.png`. Check pin 1 on U2, U3, U4 and Q1, the stripe on D1, D2 and C4, that J3's opening faces the board edge, and that SW4's lever points off the board edge. JLCPCB's zero angles differ from KiCad's for some parts, so a part may need turning there.
 
-Buy J1 (JST S2B-PH-K-S), the battery, the spacers and the antenna cable separately.
+Buy J1 (Adafruit 1769, or JST S2B-PH-K-S), the battery, the spacers and the antenna cable separately.
 
 ## Assembly
 
-1. Have the PCB maker fit the surface-mount parts (see [Ordering](#ordering)). The dev board, the screen and the battery plug J1 have through-hole pins and are left to solder yourself.
+1. Have the PCB maker fit the surface-mount parts (see [Ordering](#ordering)). The dev board, the screen and the battery socket J1 are left to solder yourself.
 2. Check for shorts from 3V3, VBAT and 5V to GND.
-3. Solder J1 to the back, with its opening towards the antenna end. Connect the battery and find which switch position gives 3.3 V on U1 pin A1. That position is ON. Disconnect the battery again.
-4. Solder the dev board to the back, with its parts facing away from the PCB and its USB end at the top. Trim all pin tails on the front, J1's too, to 1.5 mm or less, because the display sits 3 mm above them.
+3. Solder J1 to the back, with its opening towards the antenna end. Adafruit 1769 sits on the flat pads: solder its two side tabs first, then its two pins, and check that the pins aren't bridged. S2B-PH-K-S goes in the two holes instead. Connect the battery and find which switch position gives 3.3 V on U1 pin A1. That position is ON. Disconnect the battery again.
+4. Solder the dev board to the back, with its parts facing away from the PCB and its USB end at the top. Trim all pin tails on the front (and J1's, if it is the through-hole type) to 1.5 mm or less, because the display sits 3 mm above them.
 5. Snip off the display's separate 4-pin SD header if it has one. Put polyimide tape over the metal SD slot on its back. Fit the display on the four printed 3 mm spacers with M2.5 x 12 nylon screws, heads on the screen side, and nylon nuts. Don't use metal here: the hole nearest the dev board's `IO21` pin is only 3.7 mm from the pin row. Keep spacers to 5 mm wide and nuts under 2.5 mm tall, because that nut sits under the dev board. Turn a flat side of it towards the dev board's pins. Then solder the display's 14-pin header and trim its tails on the back to 1.5 mm or less.
 6. Cover those tails with insulating tape before fitting the battery, because they sit right over it. A bare tail can puncture the cell.
 7. Plug USB into J3. The CHG LED should light, and 3V3 should stay at 3.3 V with the switch on.
