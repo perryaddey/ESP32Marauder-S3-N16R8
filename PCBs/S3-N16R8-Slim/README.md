@@ -47,7 +47,7 @@ SD, GPS and battery level are off in the firmware for this target, so the board 
 2. Check for shorts from 3V3, VBAT and 5V to GND.
 3. Connect the battery and find which switch position gives 3.3 V on U1 pin A1. That position is ON. Disconnect the battery again.
 4. Solder the dev board to the back, with its parts facing away from the PCB and its USB end at the top. Trim the pin tails on the front to 1.5 mm or less, because the display sits 3 mm above them.
-5. Snip off the display's separate 4-pin SD header if it has one. Put polyimide tape over the metal SD slot on its back. Fit the display on 3 mm spacers, solder its 14-pin header, and trim the tails on the back.
+5. Snip off the display's separate 4-pin SD header if it has one. Put polyimide tape over the metal SD slot on its back. Fit the display on 3 mm nylon spacers with M2.5 nylon screws and nuts. Don't use metal here: the hole nearest the dev board's `IO21` pin is only 3.7 mm from the pin row. Keep spacers to 5 mm wide and nuts under 2.5 mm tall, because that nut sits under the dev board. Then solder the display's 14-pin header and trim the tails on the back.
 6. Cover those tails with the insulating sheet before fitting the battery. A bare tail can puncture the cell.
 7. Plug in USB. U3 pin 3 (EN) should drop below 0.4 V, and the CHG LED should light.
 8. Unplug USB with the battery on. If the ESP32 resets, the handover dip is too deep: add capacitance across C4.
