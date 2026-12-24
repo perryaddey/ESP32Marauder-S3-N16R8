@@ -1,14 +1,14 @@
 Reference,Qty,Value,Suggested part,Package,Mounting
 U1,1,ESP32-S3-DevKitC-1 style board N16R8,your dev board,soldered by its own 2x22 pins,back
 DS1,1,3.2in ILI9341 + XPT2046 module,LCDWiki MSP3218 or same layout,soldered by its 14-pin header,front
-SW1 SW2 SW3,3,6x6 mm surface-mount tactile switch 4.3 mm tall,C&K PTS645 surface-mount type,surface-mount,front
-SW4,1,SPDT slide switch right angle,C&K PCM12SMTR,surface-mount,back
-J1,1,1.25 mm 2-pin battery header,Molex 53261-0271,surface-mount,back
+SW1 SW2 SW3,3,6x6 mm surface-mount tactile switch 4.3 mm tall,C&K PTS645SM43SMTR92,surface-mount,front
+SW4,1,SPDT slide switch right angle,C&K PCM12SMTR,surface-mount,front
+J1,1,2.0 mm 2-pin battery header,JST S2B-PH-K-S,through-hole (solder yourself),back
 U2,1,LiPo charger 4.2 V,Microchip MCP73831T-2ACI/OT,SOT-23-5,front
 U3,1,3.3 V 500 mA LDO,MaxLinear SPX3819M5-L-3-3,SOT-23-5,front
 Q1,1,P-channel MOSFET,AO3401A,SOT-23,front
 U4,1,USB ESD protection,ST USBLC6-2SC6,SOT-23-6,front
-J3,1,USB-C 16-pin receptacle,Korean Hroparts TYPE-C-31-M-12,surface-mount,back
+J3,1,USB-C 16-pin receptacle,Korean Hroparts TYPE-C-31-M-12,surface-mount,front
 D2,1,Schottky diode 1 A 40 V,B5819W,SOD-123,front
 D1,1,LED,any red or green,0805,front
 C1 C2,2,4.7 uF 10 V X5R or X7R,any,0805,front
@@ -20,7 +20,7 @@ R2,1,2.2k,any,0805,front
 R4,1,10k,any,0805,front
 R5,1,1k,any,0805,front
 R6 R7,2,5.1k 1%,any,0805,front
-BT1,1,3.7 V LiPo with built-in protection,503450 size (5 x 34 x 50 mm),1.25 mm PicoBlade style plug,back
+BT1,1,3.7 V LiPo with built-in protection,503450 size (5 x 34 x 50 mm),2.0 mm JST PH plug,back
 ,4,M2.5 x 3 mm spacers plus screws and nuts,nylon only; spacer 5 mm wide or less; nut under 2.5 mm tall,,display to board
 ,1,Insulating sheet 0.2 mm (polyimide or similar),50 x 34 mm,,between board and battery
 ,1,IPEX to SMA bulkhead cable,bulkhead jack with 12 mm or more of thread,,case top edge

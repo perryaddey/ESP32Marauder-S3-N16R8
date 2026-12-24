@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid 72e531e5-3ed6-5f0a-9a66-6d5084a7a309)
   (paper "A3")
-  (title_block (title "ESP32 Marauder S3 N16R8 slim") (date "2026-12-24") (rev "2.2") (comment 1 "Pin map from esp32_marauder/configs.h, target ESP32_S3_N16R8"))
+  (title_block (title "ESP32 Marauder S3 N16R8 slim") (date "2026-12-24") (rev "2.3") (comment 1 "Pin map from esp32_marauder/configs.h, target ESP32_S3_N16R8"))
   (lib_symbols
   (symbol "marauder:ESP32-S3-DevKitC-1" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (at 0 30.48 0) (effects (font (size 1.27 1.27))))
@@ -1856,7 +1856,7 @@
   (symbol (lib_id "Connector_Generic:Conn_01x02") (at 157.48 205.74 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 87a09bbd-02ff-563e-8548-c66352d3343f)
     (property "Reference" "J1" (at 157.48 200.66 0) (effects (font (size 1.27 1.27))))
     (property "Value" "LiPo 3.7V, pin 1 = +" (at 157.48 213.36 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Connector_Molex:Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal" (at 157.48 205.74 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal" (at 157.48 205.74 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "~" (at 157.48 205.74 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid 88301a34-dd51-54e6-945d-8506fef2134b))
     (pin "2" (uuid 7552759d-94c8-5d69-ac0c-6d09abc3a156))
