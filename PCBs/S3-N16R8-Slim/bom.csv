@@ -23,7 +23,7 @@ R6 R7,2,5.1k 1%,any,0805,front
 BT1,1,500 mAh 3.7 V LiPo with built-in protection,"AKZYTUE 500 mAh 503035 (5 x 30 x 37 mm); confirm it has a protection circuit and check plug polarity with a multimeter first. Alternative: Adafruit 1578","2.0 mm JST PH plug",back
 ,4,3 mm tall spacers 5 mm wide,printed with the case,,display to board
 ,4,M2.5 x 12 mm nylon screws with 4.8 mm nylon nuts,nut under 2.5 mm tall,,display to board
-,1,Insulating sheet 0.2 mm (polyimide or similar),50 x 34 mm,,between board and battery
+,1,Insulating sheet 0.2 mm (polyimide or similar),38 x 40 mm,,between board and battery
 ,1,Double-sided foam tape about 0.5 mm thick,,,holds the battery
 ,1,IPEX to SMA bulkhead cable,bulkhead jack with 12 mm or more of thread,,case top edge
 ,4,M2.5 x 16 mm countersunk screws,,,case
