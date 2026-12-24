@@ -2,7 +2,7 @@
 
 A 56 x 118 mm, two-layer KiCad board for the ESP32 Marauder firmware's `ESP32_S3_N16R8` target. The dev board is soldered onto the back, the 3.2" touchscreen onto the front, and one USB-C port on the bottom edge charges the LiPo and flashes the firmware. In the printed case the whole stack is planned at 21.2 mm.
 
-**Status: rev 2.5, not yet built or tested.** ERC and DRC report no errors. The dev board and screen positions come from photos of the real parts, matched to the screen maker's size drawing.
+**Status: rev 2.6, not yet built or tested.** ERC and DRC report no errors. The dev board and screen positions come from photos of the real parts, matched to the screen maker's size drawing.
 
 | Front | Back |
 | --- | --- |
@@ -34,18 +34,20 @@ SD, GPS and battery level are off in the firmware for this target, so the board 
 
 ## Power
 
-- **USB in (J3):** U2 charges the cell at about 300 mA. The board runs from USB through D2, and Q1 disconnects the cell from the load.
+- **USB in (J3):** U2 charges the cell at about 196 mA, so a full charge takes roughly three to four hours. The board runs from USB through D2, and Q1 disconnects the cell from the load.
 - **USB out:** Q1 connects the cell, and U3 makes 3.3 V from it.
 - **Power switch:** it turns the 3.3 V supply off. The cell still charges with the switch off.
 - **Flashing:** the firmware already uses the ESP32-S3's native USB, which J3 carries. Turn the power switch on first, or the computer won't see the board.
 - **Dev board USB ports:** don't plug the native one in at the same time as J3, because they share the same data lines. Neither port charges the cell.
 - **Dev board 5V pin:** unused, so its `IN-OUT` jumper can stay as it is.
-- **Charge current** is 1000 / R1 (mA, with R1 in kilohms). Keep it at or below the cell's rated charge current. A 2.0k resistor gives 500 mA, the chip's limit.
+- **Charge current** is 1000 / R1 (mA, with R1 in kilohms). The fitted 5.1k gives 196 mA, because the planned cell allows 250 mA at most. Keep it below your cell's rated charge current. A 2.0k resistor gives 500 mA, the chip's limit.
 - **Use a protected cell.** There is no undervoltage cutoff on the board.
 
-> **Check battery polarity before you plug it in.** The planned battery is an AKZYTUE 500 mAh pack (size 503035), and its plug's polarity is unknown. Small LiPo plugs aren't wired consistently, and a reversed cell will damage the board.
+> **Check battery polarity before you plug it in.** The planned battery is an AKZYTUE 500 mAh pack (size 503035, 5 x 30 x 37 mm), and its plug's polarity is unknown. Small LiPo plugs aren't wired consistently, and a reversed cell will damage the board.
 >
 > With a multimeter on DC volts, touch the red probe to the plug contact that will meet the side of J1 marked `+` and the black probe to the other. About +3.7 V is correct. A minus sign means the plug is reversed: don't connect it. Lift the plug's plastic tabs one at a time, slide the contacts out and swap them, keeping the bare ends apart, then measure again.
+>
+> The board has no cell protection of its own, so use only a pack with a built-in protection circuit.
 >
 > Wire colours alone don't prove it. J1 pin 1 is `+`, which matches the wiring reported for Adafruit 1578, the other battery that fits.
 
@@ -53,7 +55,7 @@ SD, GPS and battery level are off in the firmware for this target, so the board 
 
 All the surface-mount parts are on the front, so one-sided assembly is enough. For JLCPCB:
 
-1. Upload `fabrication/parauder-s3-slim-rev2.5-gerbers.zip`. Keep two layers and 1.6 mm thickness.
+1. Upload `fabrication/parauder-s3-slim-rev2.6-gerbers.zip`. Keep two layers and 1.6 mm thickness.
 2. Turn on PCB assembly, choose **Economic** and the **top** side.
 3. Upload `fabrication/jlcpcb-bom.csv` and `fabrication/jlcpcb-cpl.csv`.
 4. Check that every part is in stock. The part numbers were looked up online, but stock changes.

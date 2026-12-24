@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid 72e531e5-3ed6-5f0a-9a66-6d5084a7a309)
   (paper "A3")
-  (title_block (title "Parauder S3 N16R8 slim") (date "2026-12-24") (rev "2.5") (comment 1 "Pin map from esp32_marauder/configs.h, target ESP32_S3_N16R8"))
+  (title_block (title "Parauder S3 N16R8 slim") (date "2026-12-24") (rev "2.6") (comment 1 "Pin map from esp32_marauder/configs.h, target ESP32_S3_N16R8"))
   (lib_symbols
   (symbol "parauder:ESP32-S3-DevKitC-1" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
     (property "Reference" "U" (at 0 30.48 0) (effects (font (size 1.27 1.27))))
@@ -1791,7 +1791,7 @@
   (label "CHG_PROG" (at 78.74 208.28 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid b2514f0d-d2bd-55d7-8a92-ee87ce9a7f25))
   (symbol (lib_id "Device:R") (at 60.96 233.68 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid ba083267-2228-54aa-9b3d-a277568dbb0c)
     (property "Reference" "R1" (at 64.77 232.41 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "3.3k" (at 64.77 235.58 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "5.1k" (at 64.77 235.58 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 60.96 233.68 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "~" (at 60.96 233.68 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid fb08c88c-afc3-505e-b969-db2e91adcfb1))
