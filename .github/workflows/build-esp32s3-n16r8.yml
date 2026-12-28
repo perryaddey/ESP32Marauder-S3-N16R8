@@ -1,0 +1,100 @@
+name: Build ESP32-S3 N16R8 ST7789
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - acquirer-st7789-n16r8
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marauder-s3-n16r8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build merged ESP32-S3 firmware
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLATFORMIO_SETTING_ENABLE_TELEMETRY: "No"
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install platformio==6.1.19 esptool==4.7.0
+
+      - name: Run native firmware unit tests
+        run: pio test -e native
+
+      - name: Build ESP32-S3 N16R8 firmware
+        run: pio run -e esp32s3_n16r8
+
+      - name: Verify build outputs and merge flash image
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_DIR=".pio/build/esp32s3_n16r8"
+          BOOTLOADER="$BUILD_DIR/bootloader.bin"
+          PARTITIONS="$BUILD_DIR/partitions.bin"
+          APPLICATION="$BUILD_DIR/firmware.bin"
+          BOOT_APP0="$BUILD_DIR/boot_app0.bin"
+
+          if [[ ! -f "$BOOT_APP0" ]]; then
+            BOOT_APP0="$(find "$HOME/.platformio" -type f -name boot_app0.bin -print -quit)"
+          fi
+
+          for file in "$BOOTLOADER" "$PARTITIONS" "$APPLICATION" "$BOOT_APP0"; do
+            if [[ -z "$file" || ! -f "$file" ]]; then
+              echo "::error::Required ESP32 image component not found: $file"
+              echo "Build directory contents:"
+              find "$BUILD_DIR" -maxdepth 2 -type f -print
+              exit 1
+            fi
+          done
+
+          mkdir -p artifacts
+          python -m esptool --chip esp32s3 merge_bin \
+            --flash_mode qio \
+            --flash_freq 80m \
+            --flash_size 16MB \
+            -o artifacts/Acquirer-Marauder-ST7789-ESP32S3-N16R8-merged.bin \
+            0x0 "$BOOTLOADER" \
+            0x8000 "$PARTITIONS" \
+            0xe000 "$BOOT_APP0" \
+            0x10000 "$APPLICATION"
+
+          cat > artifacts/flash_manifest.txt <<'EOF'
+          Target: ESP32-S3 N16R8
+          Flash: 16 MB
+          PSRAM: 8 MB OPI
+          Display: ST7789 240x320
+          Touch: XPT2046
+          Image: Acquirer-Marauder-ST7789-ESP32S3-N16R8-merged.bin
+          Flash address: 0x0
+          EOF
+
+          ls -lh artifacts/
+
+      - name: Upload merged firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Acquirer-Marauder-ST7789-ESP32S3-N16R8
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 30
