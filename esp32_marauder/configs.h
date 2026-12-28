@@ -319,12 +319,11 @@
     #define SD_CS 9
     #define HAS_SD
     #define USE_SD
+    #define HAS_PSRAM
     #undef HAS_BATTERY
     #undef HAS_IP5306
     #undef HAS_TEMP_SENSOR
     #undef HAS_C5_SD
-    #undef HAS_SD
-    #undef USE_SD
     #undef HAS_NIMBLE_2
     #define HAS_BT
     #undef HAS_BT_REMOTE
