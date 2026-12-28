@@ -40,6 +40,9 @@
   #if (C_BTN >= 0)
     extern Switches c_btn;
   #endif
+  #if defined(BACK_BTN) && (BACK_BTN >= 0)
+    extern Switches back_btn;
+  #endif
 #endif
 
 extern WiFiScan wifi_scan_obj;
