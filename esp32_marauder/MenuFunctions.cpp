@@ -737,7 +737,7 @@ void MenuFunctions::main(uint32_t currentTime)
   // Dedicated BACK button for custom ESP32-S3 handheld wiring.
   #if defined(BACK_BTN) && (BACK_BTN >= 0)
     if (back_btn.justPressed()) {
-      Serial.printf("[BUTTON] BACK triggered by GPIO%d (LOW)\\n", back_btn.getPin());
+      Serial.printf("[BUTTON] BACK triggered by GPIO%d (LOW)\n", back_btn.getPin());
       if (((wifi_scan_obj.currentScanMode == WIFI_SCAN_OFF) ||
            (wifi_scan_obj.currentScanMode == WIFI_CONNECTED) ||
            (wifi_scan_obj.currentScanMode == OTA_UPDATE)) &&
