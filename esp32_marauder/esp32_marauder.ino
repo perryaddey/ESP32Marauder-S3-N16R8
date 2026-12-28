@@ -70,6 +70,9 @@ https://www.online-utility.org/image/convert/to/XBM
   #if (C_BTN >= 0)
     Switches c_btn = Switches(C_BTN, 1000, C_PULL);
   #endif
+  #if defined(BACK_BTN) && (BACK_BTN >= 0)
+    Switches back_btn = Switches(BACK_BTN, 1000, BACK_PULL);
+  #endif
 
 #endif
 
