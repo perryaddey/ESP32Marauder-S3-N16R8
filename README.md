@@ -1,101 +1,53 @@
-# ESP32 Marauder for ESP32-S3 N16R8
+# Acquirer Marauder — ESP32-S3 N16R8 + ST7789
 
-This repository contains a customized ESP32 Marauder build for an ESP32-S3 N16R8 with a 240x320 ILI9341 SPI display and XPT2046 resistive touchscreen.
+Custom PlatformIO target for the ESP32-S3 N16R8 with a 2.8-inch 240x320 ST7789 TFT, XPT2046 resistive touch controller and the display's onboard microSD slot.
 
 Use this firmware only on networks and devices you own or are explicitly authorized to assess.
 
-## Current Status
-
-- ESP32-S3 N16R8 target builds with PlatformIO.
-- ILI9341 display is configured and working in portrait orientation.
-- XPT2046 touchscreen is configured on the shared SPI bus.
-- Marauder menus use direct taps on visible menu rows.
-- Physical Up, Down, and Select buttons are supported alongside touchscreen menu input.
-- Bluetooth Low Energy (BLE) support and the Bluetooth menu are enabled using NimBLE-Arduino 1.3.8.
-
-## Wiring
+## Hardware wiring
 
 | Function | ESP32-S3 GPIO |
 | --- | ---: |
-| LCD backlight (`LED` / `BL`) | 4 |
-| UP button | 5 |
-| DOWN button | 6 |
-| SELECT button | 7 |
-| Touch chip select (`T_CS`) | 9 |
-| LCD chip select (`CS`) | 10 |
-| LCD / touch MOSI (`SDI`) | 11 |
-| LCD / touch clock (`SCK` / `CLK`) | 12 |
-| LCD / touch MISO (`SDO`) | 13 |
-| LCD data/command (`DC` / `RS`) | 14 |
-| LCD reset (`RST`) | 21 |
-| LCD power (`VCC`) | 3V3 |
-| Ground (`GND`) | GND |
+| Shared SPI SCK | 12 |
+| Shared SPI MOSI | 11 |
+| Shared SPI MISO | 13 |
+| ST7789 TFT CS | 14 |
+| ST7789 TFT DC | 8 |
+| ST7789 TFT RESET | 6 |
+| TFT backlight | 15 |
+| XPT2046 Touch CS | 10 |
+| XPT2046 Touch IRQ | 5 |
+| microSD CS | 9 |
+| Physical LEFT / previous | 1 |
+| Physical RIGHT / next | 2 |
+| Physical SELECT | 21 |
+| Physical BACK | 47 |
 
-The display and touchscreen share GPIO11, GPIO12, and GPIO13. The touchscreen does not require an IRQ connection in the current configuration.
+The display, touch controller and microSD share SPI signal pins 11/12/13. Each device has its own chip-select pin. Physical buttons are normally-open momentary switches connected between the assigned GPIO and GND; firmware enables the internal pull-ups.
 
-## Physical Buttons
+## Build locally
 
-Connect each normally open momentary button between its assigned GPIO and GND. The firmware uses `INPUT_PULLUP`, so an unpressed button reads HIGH and a pressed button reads LOW. No external pullup resistor is required.
+Install PlatformIO Core 6.1.19:
 
-- **UP (GPIO5):** move to the previous menu item.
-- **DOWN (GPIO6):** move to the next menu item.
-- **SELECT (GPIO7):** activate the selected menu item.
-
-The assignments are defined as `U_BTN=5`, `D_BTN=6`, and `C_BTN=7` in the `ESP32_S3_N16R8` button section of `esp32_marauder/configs.h`. Touchscreen direct taps remain available.
-
-Temporary Serial diagnostics at **115200 baud** report physical presses detected in the menu:
-
-```text
-[BUTTON] UP triggered by GPIO5 (LOW)
-[BUTTON] DOWN triggered by GPIO6 (LOW)
-[BUTTON] SELECT triggered by GPIO7 (LOW)
+```bash
+pio run -e esp32s3_n16r8
 ```
 
-The messages use the configured switch pins. Test on the normal menu; blocking screens can delay button polling.
+The application image is written to `.pio/build/esp32s3_n16r8/firmware.bin`.
 
-## Build
+## Build with GitHub Actions
 
-The default PlatformIO environment is `esp32s3_n16r8`.
+1. Open the repository's **Actions** tab.
+2. Select **Build ESP32-S3 N16R8 ST7789**.
+3. Press **Run workflow** and select the `acquirer-st7789-n16r8` branch, or push a commit to that branch.
+4. When the job completes, open its **Artifacts** section and download the artifact.
+5. The artifact contains one merged, flashable file: `Acquirer-Marauder-ST7789-ESP32S3-N16R8-merged.bin`.
 
-```powershell
-& "C:\Users\name\.platformio\penv\Scripts\platformio.exe" run -e esp32s3_n16r8
-```
+The merged image contains the ESP32-S3 bootloader, partition table, boot_app0 and application at the standard offsets for this target. Flash the merged image at address `0x0`. Erasing flash first is recommended when moving from another partition layout.
 
-The generated firmware is:
+## Notes
 
-```text
-.pio/build/esp32s3_n16r8/firmware.bin
-```
-
-## Upload
-
-Close the serial monitor before uploading so it does not hold the board COM port.
-
-```powershell
-& "C:\Users\name\.platformio\penv\Scripts\platformio.exe" run -e esp32s3_n16r8 -t upload --upload-port COM4
-```
-
-Find the active COM port if it changes:
-
-```powershell
-& "C:\Users\name\.platformio\penv\Scripts\platformio.exe" device list
-```
-
-If normal upload cannot connect, hold `BOOT`, tap `EN` / `RESET`, and release `BOOT` after PlatformIO starts connecting.
-
-## Serial Monitor
-
-```powershell
-& "C:\Users\name\.platformio\penv\Scripts\platformio.exe" device monitor --port COM4 --baud 115200
-```
-
-## Touchscreen
-
-The XPT2046 is calibrated for the portrait display. Menu items use direct tap: touch a visible row to open it. The legacy three-zone menu control overlay is disabled for this ESP32-S3 target.
-
-A standalone diagnostic project is available in `display_test/`. It can verify the ILI9341 and show raw XPT2046 touch coordinates:
-
-```powershell
-& "C:\Users\name\.platformio\penv\Scripts\platformio.exe" run --project-dir display_test -e esp32s3_display_test -t upload --upload-port COM4
-```
-
+- The legacy `HAS_ILI9341` macro is retained because Marauder currently uses it to gate the full-screen menu and XPT2046 input implementation. The actual TFT_eSPI controller selection is `ST7789_DRIVER` in `platformio.ini`.
+- The existing portrait XPT2046 raw-coordinate calibration remains in `Display.cpp`. If touch positions are offset or reversed on the physical panel, recalibrate after first boot.
+- The dedicated BACK button returns to the parent menu while the firmware is idle. LEFT and RIGHT operate previous/next menu navigation.
+- GitHub Actions is the compile verification step before flashing.
