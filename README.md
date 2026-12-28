@@ -1,6 +1,6 @@
 # Acquirer Marauder — ESP32-S3 N16R8 + ST7789
 
-Custom PlatformIO target for the ESP32-S3 N16R8 with a 2.8-inch 240x320 ST7789 TFT, XPT2046 resistive touch controller and the display's onboard microSD slot.
+Custom PlatformIO target (branch: acquirer-st7789-n16r8) for the ESP32-S3 N16R8 with a 2.8-inch 240x320 ST7789 TFT, XPT2046 resistive touch controller and the display's onboard microSD slot.
 
 Use this firmware only on networks and devices you own or are explicitly authorized to assess.
 
