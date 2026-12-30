@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "parauder")(type "KiCad")(uri "${KIPRJMOD}/parauder.kicad_sym")(options "")(descr "Parauder carrier symbols"))
+)
